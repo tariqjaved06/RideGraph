@@ -1,0 +1,17 @@
+# Dependencies and generated frontend files
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Local backend builds and persisted data
+/backend/build/
+/backend/ride_system
+/backend/data/
+*.exe
+*.o
+
+# Local credentials and presentation artifacts
+.env
+.env.*
+/RideGraph/
+*.pptx
