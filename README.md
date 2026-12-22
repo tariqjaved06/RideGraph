@@ -1,33 +1,53 @@
-# Intelligent Ride Management System (Islamabad)
+<div align="center">
 
-DSA course project: a ride-hailing system for Islamabad and Rawalpindi, built on
-hand-written data structures.
+# RideGraph
 
-    ride-management-system/
-    ├── backend/    C++17 console app: the data structures and ride logic
-    └── frontend/   React web app (GSAP + Lenis) that displays data from the C++ HTTP API
+A ride-management system for Islamabad and Rawalpindi built around hand-written C++ data structures.
 
-## Backend (C++)
+<sub>C++17 · React · Vite · DSA semester project</sub>
 
-    cd backend
-    make            # builds ./ride_system  (needs g++ with C++17)
-    make demo       # scripted walkthrough
-    ./ride_system   # interactive menu
+</div>
 
-## Frontend (React)
+## At a glance
 
-    cd frontend
-    npm install
-    npm run dev     # http://localhost:5173
+| Area | Details |
+| --- | --- |
+| Routing and fares | Find the shortest road route, then calculate vehicle-specific fare quotes. |
+| Dispatch | Match pending requests to the closest eligible driver in FIFO order. |
+| Ride lifecycle | Track requests, negotiations, active rides, and completed trips through the console or web UI. |
 
-The C++ API supplies the road network, routes, fare quotes, fare limits and ride records.
-Passenger and driver registrations are saved by the backend in `backend/data/state.json`.
-`npm run dev` starts the compiled backend on port 8081 if it is not already running.
+## Quick start
 
-On Windows, build from the project root with MinGW-w64 g++ available on PATH.
+Build the C++ backend before starting the React development server. Use a C++17 compiler and the Node.js version supported by the frontend dependencies.
 
-    $sources = (Get-ChildItem backend/src/*.cpp).FullName
-    g++ -std=c++17 -O2 -static -Ibackend/include @sources -o backend/ride_system.exe -lws2_32
+### Windows with MinGW-w64
+
+From the repository root:
+
+```powershell
+$sources = (Get-ChildItem backend/src/*.cpp).FullName
+g++ -std=c++17 -O2 -static -Ibackend/include @sources -o backend/ride_system.exe -lws2_32
+cd frontend
+npm ci
+npm run dev
+```
+
+### Linux
+
+From the repository root:
+
+```sh
+make -C backend
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The Vite server starts the compiled C++ API on port 8081 when needed and proxies API requests to it. Local ride state is stored in `backend/data/state.json`.
+
+For the Windows console walkthrough, run `.\backend\ride_system.exe --demo` from the repository root. On Linux, run `make -C backend demo`.
+
+[Backend documentation](backend/README.md) · [Frontend documentation](frontend/README.md)
 
 ## What it does
 
